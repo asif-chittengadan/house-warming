@@ -15,8 +15,8 @@ process.env.VERCEL_PROJECT_PRODUCTION_URL = new URL(site).host
 delete process.env.SITE_URL
 await build({build:{outDir:directory}, logLevel:'warn'})
 
-const sizes = [[320,568],[360,740],[375,667],[390,844],[412,915],[430,932],[667,375],[844,390],
-  [600,800],[768,1024],[820,1180],[1024,768],[1280,720],[1440,900],[1920,1080]]
+const sizes = [[320,568],[360,640],[360,740],[375,667],[390,844],[393,852],[412,915],[430,932],
+  [568,320],[667,375],[844,390],[600,800],[768,1024],[820,1180],[1024,768],[1280,720],[1440,900],[1920,1080]]
 const errors = []
 const browsers = [chromium]
 if (existsSync(webkit.executablePath())) browsers.push(webkit)
@@ -52,15 +52,27 @@ for (const engine of browsers) {
     if (errors.length) console.log(errors)
     const all = (selector) => p.locator(selector).allTextContents()
     const text = (selector) => p.locator(selector).textContent()
+    assert.equal(await p.locator('.basmala').getAttribute('alt'),'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ')
+    assert.deepEqual(await p.locator('.arabic[lang="ar"][dir="rtl"]').evaluateAll(elements=>elements.map(el=>el.alt)),[
+      'واحة البهجة','الحمد لله','هَٰذَا مِن فَضْلِ رَبِّي','مَا شَاءَ اللَّهُ','إِنْ شَاءَ اللَّهُ','بَارَكَ اللَّهُ فِيكُمْ'
+    ])
+    assert.ok(await p.evaluate(()=>[...document.fonts].some(f=>f.family==='Pinyon' && f.status==='loaded')))
+    assert.ok(await p.evaluate(()=>[...document.querySelectorAll('img[lang="ar"]')].every(img=>img.naturalWidth>0)))
+    assert.equal(await text('.masthead .label'),'YOU’RE INVITED TO OUR')
+    assert.equal(await text('.occasion'),'House Warming')
     assert.equal(await text('h1'),'OASIS DELIGHT')
-    assert.deepEqual(await all('.hosts h3'),['MISHAL','LUBNA'])
-    assert.deepEqual(await all('.hosts p'),['S/o Jamaludheen & Aysha Beevi','D/o Moideenkutty VEA & Kadeeja'])
+    assert.equal(await text('.honor'),'In honor of')
+    assert.equal(await text('.hosts h3'),'Mishal & Lubna')
+    const copy = await p.locator('body').innerText()
+    assert.equal(copy.match(/Mishal|Lubna/gi)?.length,2)
+    assert.deepEqual(await all('.hosts h3 ~ p'),['S/o Jamaludheen & Aysha Beevi','D/o Moideenkutty VEA & Kadeeja'])
     assert.equal(await text('#blessing'),'A new home, a new beginning, and countless blessings.')
     assert.equal(await text('.message'),'With grateful hearts, we warmly invite you and your family to celebrate the housewarming of our new home.')
     assert.equal(await text('footer p'),'Your presence and prayers will make our celebration truly special.')
     assert.equal(await text('#event span'),'Wednesday')
     assert.equal(new Date('2026-12-30T11:30:00Z').getUTCDay(),3)
-    assert.equal(await text('.prayer'),'Insha Allah')
+    assert.equal(await p.locator('.details .prayer').getAttribute('alt'),'إِنْ شَاءَ اللَّهُ')
+    assert.doesNotMatch(await text('.details'),/insha\s*allah/i)
     assert.equal(await text('.time'),'5:00 PM – 9:00 PM IST')
     assert.equal(await p.locator('meta[property="og:image"]').getAttribute('content'),site+'facade.jpg')
     assert.match(await p.locator('meta[name="robots"]').getAttribute('content'),/noindex/)
@@ -81,7 +93,12 @@ for (const engine of browsers) {
         if (document.documentElement.scrollWidth > innerWidth) issues.push('overflow')
         if (rect('.date-link').right >= rect('.down').left || rect('.down').right >= rect('.base .directions').left) issues.push('base overlap')
         if (rect('.masthead').bottom > rect('.landscape').top + .17*rect('.landscape').height) issues.push('heading over roof')
-        if (rect('.masthead').top < rect('.top').bottom && innerWidth <= 650 && innerWidth < innerHeight) issues.push('header overlap')
+        if (rect('.masthead').top < 0 || (rect('.basmala').top < rect('.mark').bottom && rect('.basmala').left < rect('.mark').right)) issues.push('header overlap')
+        for(const element of document.querySelectorAll('.arabic,.occasion')) {
+          const style = getComputedStyle(element)
+          if(element.scrollWidth > element.clientWidth+1 || (element.tagName==='P' && element.offsetHeight > parseFloat(style.lineHeight)+1)) issues.push('line overflow: '+element.textContent)
+          if(element.lang==='ar' && (style.direction!=='rtl' || style.letterSpacing!=='normal')) issues.push('Arabic shaping')
+        }
         if (rect('.base').bottom > innerHeight+1) issues.push('cut-off buttons')
         if (document.getAnimations().length) issues.push('motion in reduced mode')
         return issues
@@ -150,7 +167,11 @@ for (const engine of browsers) {
     a.on('pageerror',error=>errors.push(error.message))
     await a.goto(pathToFileURL(resolve('Oasis-Delight-Preview.html')).href)
     await a.waitForSelector('#countdown',{timeout:5000})
-    assert.ok(await a.evaluate(()=>document.getAnimations().length>0))
+    const opening = await a.evaluate(()=>['.basmala','.occasion','h1 span','.house-name','.zoom'].map(selector=>{
+      const animation = document.querySelector(selector).getAnimations()[0]
+      return [animation.animationName, animation.effect.getTiming().delay]
+    }))
+    assert.deepEqual(opening,[['appear',0],['rise',290],['title',400],['rise',650],['arrival',0]])
     await a.evaluate(()=>Promise.all(document.getAnimations().map(anim=>anim.finished)))
     await a.screenshot({path:'tmp/'+name+'-phone.png'})
     await a.locator('.down').click()

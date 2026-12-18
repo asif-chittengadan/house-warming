@@ -1,6 +1,7 @@
 @font-face{font-family:Cormorant;src:url(/fonts/cormorant-garamond-latin-400-normal.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Cormorant;src:url(/fonts/cormorant-garamond-latin-400-italic.woff2) format("woff2");font-style:italic;font-display:swap}
 @font-face{font-family:DM;src:url(/fonts/dm-sans-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Pinyon;src:url(/fonts/pinyon-script.woff2) format("woff2");font-display:swap}
 
 :root {
   --paper:#faf7f0;
@@ -25,6 +26,12 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke
 .symbols{position:absolute;width:0;height:0}
 .external{width:15px;height:15px;transition:transform .35s}
 em,i{color:var(--gold);font-family:var(--serif);font-weight:400}
+.arabic{
+  display:block;height:1.6em;width:auto;margin-inline:auto;
+  font-size:clamp(2rem,3vw,3.25rem);letter-spacing:normal;
+}
+.closing{height:1.712em}
+.meaning{font:italic clamp(1.1rem,1.45vw,1.55rem)/1.4 var(--serif);color:#69513b;margin-top:6px}
 .label,.base,.pill,#countdown{
   font-size:clamp(.69rem,.87vw,.83rem);text-transform:uppercase;letter-spacing:.18em;
 }
@@ -38,12 +45,13 @@ em,i{color:var(--gold);font-family:var(--serif);font-weight:400}
 .hero{
   position:relative;isolation:isolate;overflow:hidden;
   height:100vh;height:100svh;min-height:max(580px,47vw);
-  --photo:min(max(80vh,464px,37.6vw),86vw);
+  --unit:max(5.8px,1vh,.47vw);
+  --photo:min(calc(var(--unit) * 69),85vw);
   background:linear-gradient(164deg,#f7f0e4,#fffbf4 31%,#efe6d8 58%,#e3d8c5);
 }
 .landscape,.zoom,.picture,.hero:after{position:absolute;inset:0}
 @supports (height:100svh){
-  .hero{--photo:min(max(80svh,464px,37.6vw),86vw)}
+  .hero{--unit:max(5.8px,1svh,.47vw)}
 }
 .landscape{z-index:-2;top:auto;height:var(--photo);animation:appear 1.6s .38s both}
 .zoom{animation:arrival 3.8s var(--ease) both}
@@ -68,32 +76,48 @@ em,i{color:var(--gold);font-family:var(--serif);font-weight:400}
 .top{top:4.5vh;top:calc(clamp(24px,4.5svh,60px) + env(safe-area-inset-top))}
 .mark{width:clamp(49px,4.35vw,77px);height:auto}
 .masthead{
-  position:absolute;top:calc((100% - var(--photo) * .83) / 2 + 1.2%);transform:translateY(-50%);width:100%;
+  position:absolute;top:calc((100% - var(--photo) * .83) / 2);transform:translateY(-50%);width:100%;
 }
-.masthead .label{animation:rise 1.35s var(--ease) both}
-h1{margin-top:20px;margin-top:clamp(16px,2.3svh,36px);font-size:min(8.3vw,13vh);font-size:min(8.3vw,13svh);letter-spacing:.065em;padding-left:.065em;line-height:.96}
-h1 span{display:inline-block;animation:title 1.65s var(--ease) both}
-h1 span+span{animation-delay:.16s}
-.signature{display:none}
+.basmala{display:block;width:min(calc(19 * var(--unit)),226px);height:auto;margin:0 auto;animation:appear 1.45s var(--ease) both}
+.masthead .label{margin-top:calc(2.5 * var(--unit));animation:rise 1.35s .16s var(--ease) both}
+.occasion{
+  font:400 min(calc(6 * var(--unit)),5.7vw)/1.15 Pinyon,var(--serif);
+  margin:calc(1.65 * var(--unit)) 0 calc(1.4 * var(--unit));color:#835b2e;
+  animation:rise 1.4s .29s var(--ease) both;
+}
+h1{font-size:min(7.5vw,calc(8.8 * var(--unit)));letter-spacing:.075em;padding-left:.075em;line-height:.96}
+h1 span{display:inline-block;animation:title 1.65s .4s var(--ease) both}
+h1 span+span{animation-delay:.54s}
+.house-name{font-size:min(calc(4.5 * var(--unit)),3.5rem);margin-top:calc(.6 * var(--unit));animation:rise 1.4s .65s var(--ease) both}
 .base{bottom:4.4vh;bottom:calc(clamp(22px,4.4svh,60px) + env(safe-area-inset-bottom));color:#fffcf5;animation-delay:.85s;letter-spacing:.14em}
 .base a{text-shadow:0 1px 5px #1c130b}
 .down{position:absolute;left:50%;transform:translateX(-50%);width:54px;height:54px;border:1px solid #fff9e7b3;border-radius:50%;transition:background .3s}
 .down svg,.back svg{height:26px;width:26px;stroke-width:1.15;transition:transform .35s}
 
 /* Invitation */
-#invitation{padding:clamp(80px,8vw,150px) var(--gutter) clamp(86px,10vw,175px)}
-.sketch{display:block;width:clamp(164px,16vw,275px);height:auto;margin:0 auto 36px}
+#invitation{padding:clamp(68px,7vw,130px) var(--gutter)}
+.gratitude{margin-bottom:clamp(28px,3vw,48px)}
+.grace{margin-top:clamp(56px,6vw,95px)}
+.sketch{display:block;width:clamp(154px,14vw,230px);height:auto;margin:0 auto 20px}
+.grace .arabic{font-size:clamp(1.8rem,2.3vw,2.6rem)}
 #invitation h2{font-size:clamp(2rem,4.4vw,5.6rem);line-height:1.09;letter-spacing:-.025em}
 .message{max-width:475px;margin:28px auto 0;color:#685b50;font-size:clamp(.93rem,1.12vw,1.08rem);line-height:1.9;text-wrap:pretty}
-.hosts{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:3vw;max-width:840px;margin:64px auto 0}
-h3{font-size:clamp(2.2rem,3.8vw,4.5rem);letter-spacing:.09em;padding-left:.09em}
-.hosts i{font-size:3.8rem;color:#976f41}
-.hosts p{font-size:clamp(.84rem,1.06vw,1.02rem);color:#685b50;margin-top:.65rem}
+.hosts{margin:clamp(48px,5vw,86px) auto 0}
+.honor{font:italic clamp(1.35rem,1.9vw,2rem)/1.15 var(--serif);color:var(--gold);padding:0}
+.honor:before,.honor:after{width:42px}
+h3{font-size:clamp(2.35rem,4.5vw,5.5rem);margin:17px 0 22px}
+.hosts i{font-size:.85em;color:#976f41}
+.hosts h3 ~ p{font-size:clamp(.85rem,1.06vw,1.02rem);color:#685b50;margin-top:.42rem}
 #reception{background:#efe9dd;display:grid;grid-template-columns:1fr 1fr}
 figure{position:relative;overflow:hidden}
 figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:27% center}
 .details{padding:clamp(70px,7.1vw,130px) 4vw}
-.prayer{font:italic 2rem var(--serif)}
+figcaption{
+  position:absolute;inset:auto 0 0;padding:clamp(54px,9vw,156px) 0 clamp(24px,4vw,76px);
+  background:linear-gradient(transparent,rgba(24,15,9,.72) 65%,rgba(24,15,9,.9));
+}
+figcaption .meaning{color:var(--paper)}
+.prayer{width:clamp(128px,11vw,166px);height:auto}
 #event{font-size:clamp(2.5rem,4.35vw,5.5rem);letter-spacing:-.03em;margin-bottom:35px}
 #event .label{margin:27px 0 14px;font-family:DM,Arial,sans-serif;font-weight:500}
 .time{font:400 clamp(1.45rem,2vw,2.1rem) var(--serif);margin-top:7px}
@@ -117,36 +141,32 @@ footer .pill{min-height:50px}
   .date-link:hover,.base .directions:hover{text-decoration:underline;text-underline-offset:6px}
 }
 @media (max-aspect-ratio: 6/5){
-  .hero{--photo:min(67vh,85vw)}
-  .masthead{top:calc((100% - var(--photo) * .83) / 2 + 3.1%)}
-  .signature{display:block;font:italic clamp(1.65rem,3.3vw,2.9rem) var(--serif);margin-top:2svh;animation:rise 1.4s .35s var(--ease) both}
+  .hero{--photo:min(calc(64 * var(--unit)),85vw)}
 }
 @media (max-width:850px){
-  .top .pill{font-size:.59rem;padding:0 15px;gap:7px}
-  .top .pill svg{width:17px}
   #reception{grid-template-columns:1fr}
   figure img{position:static;display:block;height:auto}
   .details{padding:64px 6vw 76px}
   .base{font-size:.63rem}
-  .hosts{gap:20px}
 }
 @media (max-width:650px),(max-aspect-ratio:3/4){
-  .hero{min-height:568px;--photo:min(51vh,85vw)}
-  @supports (height:100svh){.hero{--photo:min(51svh,85vw)}}
-  .masthead{top:calc((100% - var(--photo) * .83) / 2 + 5%);}
+  .hero{min-height:568px;--photo:min(calc(49 * var(--unit)),85vw)}
+  .masthead{top:calc((100% - var(--photo) * .83) / 2 + 2.8%)}
   .top{top:calc(23px + env(safe-area-inset-top))}
+  .mark{width:38px}
+  .basmala{width:min(44vw,calc(21 * var(--unit)),220px)}
   .masthead .label{font-size:clamp(.61rem,2.64vw,.76rem);letter-spacing:.23em}
-  h1{font-size:min(17vw,10.5vh);font-size:min(17vw,10.5svh);line-height:.94;letter-spacing:.05em;margin-top:25px}
+  .occasion{font-size:min(12.5vw,calc(7.1 * var(--unit)));margin:calc(2 * var(--unit)) 0 calc(2.5 * var(--unit))}
+  h1{font-size:min(15.5vw,calc(8.1 * var(--unit)));line-height:.94;letter-spacing:.05em}
   h1 span{display:block}
-  .signature{display:block;font:italic clamp(1.65rem,6.6vw,2.3rem) var(--serif);margin-top:22px}
+  .house-name{margin-top:calc(1.8 * var(--unit));font-size:min(10vw,calc(5.3 * var(--unit)))}
   .base{font-size:clamp(.6rem,2.65vw,.72rem);letter-spacing:.08em;bottom:max(13px,env(safe-area-inset-bottom))}
   .base svg{width:16px}
   .base a{gap:6px}
   .base .external{display:none}
   .down{width:44px;height:44px}
   .down svg{width:21px}
-  .hosts{grid-template-columns:1fr;gap:16px;margin-top:47px}
-  .hosts i{font-size:2.5rem;line-height:1}
+  h3{font-size:clamp(2.3rem,11vw,3.3rem)}
   .message{max-width:355px}
   #invitation h2{font-size:clamp(1.54rem,7.5vw,2.6rem)}
   footer{padding-bottom:105px}
@@ -154,20 +174,19 @@ footer .pill{min-height:50px}
 }
 @media (max-height:660px) and (max-width:650px){
   .top{top:max(12px,env(safe-area-inset-top))}
-  .signature,h1{margin-top:14px}
-  .masthead{top:calc((100% - var(--photo) * .83) / 2 + 4%)}
 }
 @media (orientation:landscape) and (max-height:550px){
-  .hero{min-height:max(320px,44vw);--photo:max(74vh,237px,32.56vw)}
-  @supports (height:100svh){.hero{--photo:max(74svh,237px,32.56vw)}}
+  .hero{--unit:max(3.2px,1vh,.44vw);min-height:max(320px,44vw);--photo:calc(64 * var(--unit))}
+  @supports (height:100svh){.hero{--unit:max(3.2px,1svh,.44vw)}}
   .top{top:12px}
   .mark{width:41px}
-  .top .pill{width:44px;gap:0;padding:0;font-size:0;letter-spacing:0}
   .masthead{top:calc((100% - var(--photo) * .83) / 2)}
+  .basmala{width:calc(23 * var(--unit))}
   .masthead .label{font-size:.56rem;letter-spacing:.2em}
-  .signature{display:none}
-  h1{font-size:min(8vw,12vh);margin-top:9px}
+  .occasion{font-size:calc(7 * var(--unit));margin:calc(1.2 * var(--unit)) 0}
+  h1{font-size:calc(9 * var(--unit))}
   h1 span{display:inline-block}
+  .house-name{margin-top:0;font-size:calc(6 * var(--unit))}
   .base{bottom:max(7px,env(safe-area-inset-bottom))}
   .down{width:44px;height:44px}
 }

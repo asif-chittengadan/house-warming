@@ -6,7 +6,8 @@ const data = path => 'data:' + types[path.split('.').pop()] + ';base64,' +
 
 const page = read('index.html')
   .replace('</head>', () => '<script type="text/plain" id="font-licenses">\n' +
-    read('fonts/Cormorant-Garamond-LICENSE.txt') + '\n' + read('fonts/DM-Sans-LICENSE.txt') +
+    ['Cormorant-Garamond', 'DM-Sans', 'changa', 'pinyon-script']
+      .map(font => read('fonts/' + font + '-LICENSE.txt')).join('\n') +
     '\n</script>\n</head>')
   .replace(/\s*<meta property="og:[^>]*>/g,'')
   .replace(/\s*<link rel="preload"[^>]*>/g,'')
