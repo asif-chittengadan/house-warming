@@ -30,8 +30,6 @@ em,i{color:var(--gold);font-family:var(--serif);font-weight:400}
   display:block;height:1.6em;width:auto;margin-inline:auto;
   font-size:clamp(2rem,3vw,3.25rem);letter-spacing:normal;
 }
-.closing{height:1.712em}
-.meaning{font:italic clamp(1.1rem,1.45vw,1.55rem)/1.4 var(--serif);color:#69513b;margin-top:6px}
 .label,.base,.pill,#countdown{
   font-size:clamp(.69rem,.87vw,.83rem);text-transform:uppercase;letter-spacing:.18em;
 }
@@ -76,7 +74,7 @@ em,i{color:var(--gold);font-family:var(--serif);font-weight:400}
 .top{top:4.5vh;top:calc(clamp(24px,4.5svh,60px) + env(safe-area-inset-top))}
 .mark{width:clamp(49px,4.35vw,77px);height:auto}
 .masthead{
-  position:absolute;top:calc((100% - var(--photo) * .83) / 2);transform:translateY(-50%);width:100%;
+  position:absolute;top:calc((100% - var(--photo) * .83) / 2);transform:translateY(-50%);width:100%;margin-top:calc(1.5 * var(--unit));
 }
 .basmala{display:block;width:min(calc(19 * var(--unit)),226px);height:auto;margin:0 auto;animation:appear 1.45s var(--ease) both}
 .masthead .label{margin-top:calc(2.5 * var(--unit));animation:rise 1.35s .16s var(--ease) both}
@@ -88,18 +86,17 @@ em,i{color:var(--gold);font-family:var(--serif);font-weight:400}
 h1{font-size:min(7.5vw,calc(8.8 * var(--unit)));letter-spacing:.075em;padding-left:.075em;line-height:.96}
 h1 span{display:inline-block;animation:title 1.65s .4s var(--ease) both}
 h1 span+span{animation-delay:.54s}
-.house-name{font-size:min(calc(4.5 * var(--unit)),3.5rem);margin-top:calc(.6 * var(--unit));animation:rise 1.4s .65s var(--ease) both}
 .base{bottom:4.4vh;bottom:calc(clamp(22px,4.4svh,60px) + env(safe-area-inset-bottom));color:#fffcf5;animation-delay:.85s;letter-spacing:.14em}
 .base a{text-shadow:0 1px 5px #1c130b}
 .down{position:absolute;left:50%;transform:translateX(-50%);width:54px;height:54px;border:1px solid #fff9e7b3;border-radius:50%;transition:background .3s}
 .down svg,.back svg{height:26px;width:26px;stroke-width:1.15;transition:transform .35s}
 
 /* Invitation */
-#invitation{padding:clamp(68px,7vw,130px) var(--gutter)}
+#invitation{background:var(--paper);padding:clamp(68px,7vw,130px) var(--gutter) clamp(44px,5vw,88px)}
 .gratitude{margin-bottom:clamp(28px,3vw,48px)}
+.gratitude .arabic{width:clamp(160px,16vw,222px);height:auto}
 .grace{margin-top:clamp(56px,6vw,95px)}
-.sketch{display:block;width:clamp(154px,14vw,230px);height:auto;margin:0 auto 20px}
-.grace .arabic{font-size:clamp(1.8rem,2.3vw,2.6rem)}
+.sketch{display:block;width:clamp(154px,14vw,230px);height:auto;margin:0 auto}
 #invitation h2{font-size:clamp(2rem,4.4vw,5.6rem);line-height:1.09;letter-spacing:-.025em}
 .message{max-width:475px;margin:28px auto 0;color:#685b50;font-size:clamp(.93rem,1.12vw,1.08rem);line-height:1.9;text-wrap:pretty}
 .hosts{margin:clamp(48px,5vw,86px) auto 0}
@@ -111,12 +108,13 @@ h3{font-size:clamp(2.35rem,4.5vw,5.5rem);margin:17px 0 22px}
 #reception{background:#efe9dd;display:grid;grid-template-columns:1fr 1fr}
 figure{position:relative;overflow:hidden}
 figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:27% center}
-.details{padding:clamp(70px,7.1vw,130px) 4vw}
+.details{position:relative;padding:clamp(70px,7.1vw,130px) 4vw}
 figcaption{
   position:absolute;inset:auto 0 0;padding:clamp(54px,9vw,156px) 0 clamp(24px,4vw,76px);
   background:linear-gradient(transparent,rgba(24,15,9,.72) 65%,rgba(24,15,9,.9));
 }
-figcaption .meaning{color:var(--paper)}
+figcaption .arabic{position:static;width:clamp(110px,29vw,148px);height:auto;object-fit:contain}
+.back{position:absolute;bottom:16px;right:4vw;transform:rotate(180deg);width:44px;color:var(--gold)}
 .prayer{width:clamp(128px,11vw,166px);height:auto}
 #event{font-size:clamp(2.5rem,4.35vw,5.5rem);letter-spacing:-.03em;margin-bottom:35px}
 #event .label{margin:27px 0 14px;font-family:DM,Arial,sans-serif;font-weight:500}
@@ -128,10 +126,6 @@ figcaption .meaning{color:var(--paper)}
 #countdown:not([hidden]){display:flex;justify-content:center}
 #countdown span{flex:1}
 #countdown b{display:block;color:var(--ink);font:400 clamp(2.3rem,3.4vw,3.8rem)/1 var(--serif);margin-bottom:10px;letter-spacing:0;font-variant-numeric:tabular-nums}
-footer{position:relative;padding:clamp(85px,10vw,165px) var(--gutter)}
-footer p{font:400 clamp(2.1rem,3.45vw,4.8rem)/1.13 var(--serif);max-width:16em;margin:34px auto 44px;text-wrap:balance}
-footer .pill{min-height:50px}
-.back{position:absolute;bottom:27px;right:var(--gutter);transform:rotate(180deg);width:44px;color:var(--gold)}
 @media (hover:hover){
   .pill:hover{background:var(--ink);color:white;border-color:var(--ink)}
   .pill.solid:hover{background:#61472f;border-color:#61472f}
@@ -146,6 +140,7 @@ footer .pill{min-height:50px}
 @media (max-width:850px){
   #reception{grid-template-columns:1fr}
   figure img{position:static;display:block;height:auto}
+  .back{right:calc(50% - 22px)}
   .details{padding:64px 6vw 76px}
   .base{font-size:.63rem}
 }
@@ -159,7 +154,6 @@ footer .pill{min-height:50px}
   .occasion{font-size:min(12.5vw,calc(7.1 * var(--unit)));margin:calc(2 * var(--unit)) 0 calc(2.5 * var(--unit))}
   h1{font-size:min(15.5vw,calc(8.1 * var(--unit)));line-height:.94;letter-spacing:.05em}
   h1 span{display:block}
-  .house-name{margin-top:calc(1.8 * var(--unit));font-size:min(10vw,calc(5.3 * var(--unit)))}
   .base{font-size:clamp(.6rem,2.65vw,.72rem);letter-spacing:.08em;bottom:max(13px,env(safe-area-inset-bottom))}
   .base svg{width:16px}
   .base a{gap:6px}
@@ -169,8 +163,6 @@ footer .pill{min-height:50px}
   h3{font-size:clamp(2.3rem,11vw,3.3rem)}
   .message{max-width:355px}
   #invitation h2{font-size:clamp(1.54rem,7.5vw,2.6rem)}
-  footer{padding-bottom:105px}
-  .back{right:calc(50% - 22px)}
 }
 @media (max-height:660px) and (max-width:650px){
   .top{top:max(12px,env(safe-area-inset-top))}
@@ -186,7 +178,6 @@ footer .pill{min-height:50px}
   .occasion{font-size:calc(7 * var(--unit));margin:calc(1.2 * var(--unit)) 0}
   h1{font-size:calc(9 * var(--unit))}
   h1 span{display:inline-block}
-  .house-name{margin-top:0;font-size:calc(6 * var(--unit))}
   .base{bottom:max(7px,env(safe-area-inset-bottom))}
   .down{width:44px;height:44px}
 }

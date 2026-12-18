@@ -28,19 +28,6 @@ updateTimer()
 document.addEventListener('visibilitychange', () => document.hidden ? clearTimeout(timeout) : updateTimer())
 window.addEventListener('pageshow', updateTimer)
 
-// Never send guests a link to a local drive or development server.
-const webLink = location.protocol === 'https:' ? ['', location.origin + '/'] : []
-const invitation = [
-  'OASIS DELIGHT · Housewarming Ceremony',
-  'Mishal & Lubna warmly invite you and your family.',
-  'Wednesday, 30 December 2026 · 5:00 PM – 9:00 PM IST',
-  ...webLink,
-  '', 'Get Directions: ' + document.querySelector<HTMLAnchorElement>('.directions')!.href
-].join('\n')
-for (const link of document.querySelectorAll<HTMLAnchorElement>('.share')) {
-  link.href = 'https://wa.me/?text=' + encodeURIComponent(invitation)
-}
-
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 if (!reduced.matches && 'IntersectionObserver' in window) {
   const observer = new IntersectionObserver(entries => {
