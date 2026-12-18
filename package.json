@@ -1,0 +1,20 @@
+{
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@fontsource/cormorant-garamond": "^5.3.1",
+    "@fontsource/dm-sans": "^5.3.1",
+    "playwright": "^1.66.1",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8"
+  },
+  "name": "oasis-delight",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "npm run standalone && node tests/invitation.mjs",
+    "standalone": "npm run build && node standalone.mjs"
+  },
+  "private": true
+}

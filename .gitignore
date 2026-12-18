@@ -1,0 +1,33 @@
+# Dependencies, build output and test artifacts
+node_modules/
+dist/
+tmp/
+.vite/
+.cache/
+coverage/
+test-results/
+playwright-report/
+*.log
+*.tsbuildinfo
+
+# Local deployment state, secrets and credentials
+.vercel/
+.env*
+.npmrc
+*.pem
+*.key
+*.pfx
+credentials.json
+
+# Local exports and private reference material
+*.zip
+*.pdf
+/Oasis-Delight-*.jpg
+Oasis-Delight-Preview.html
+
+# Editor and operating system files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+

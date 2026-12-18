@@ -1,0 +1,9 @@
+tmp
+tests
+*.zip
+*.pdf
+dist
+node_modules
+Oasis-Delight-Preview.html
+/Oasis-Delight-*.jpg
+
