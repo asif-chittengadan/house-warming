@@ -54,13 +54,20 @@ for (const engine of browsers) {
     const text = (selector) => p.locator(selector).textContent()
     assert.equal(await p.locator('.basmala').getAttribute('alt'),'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ')
     assert.deepEqual(await p.locator('.arabic[lang="ar"][dir="rtl"]').evaluateAll(elements=>elements.map(el=>el.alt)),[
-      'واحة البهجة','الحمد لله','هَٰذَا مِن فَضْلِ رَبِّي','مَا شَاءَ اللَّهُ','إِنْ شَاءَ اللَّهُ','بَارَكَ اللَّهُ فِيكُمْ'
+      'الحمد لله','مَا شَاءَ اللَّهُ','إِنْ شَاءَ اللَّهُ'
     ])
     assert.ok(await p.evaluate(()=>[...document.fonts].some(f=>f.family==='Pinyon' && f.status==='loaded')))
     assert.ok(await p.evaluate(()=>[...document.querySelectorAll('img[lang="ar"]')].every(img=>img.naturalWidth>0)))
     assert.equal(await text('.masthead .label'),'YOU’RE INVITED TO OUR')
     assert.equal(await text('.occasion'),'House Warming')
     assert.equal(await text('h1'),'OASIS DELIGHT')
+    assert.equal(await p.locator('.house-name, img[src="/grace.svg"]').count(),0)
+    assert.equal(await p.locator('.grace .sketch').getAttribute('src'),'/elevation.svg')
+    assert.equal(await p.locator('.meaning').count(),0)
+    assert.equal(await p.locator('.gratitude[data-reveal] img').getAttribute('src'),'/alhamdulillah.png')
+    assert.equal(await p.locator('figcaption .arabic').getAttribute('src'),'/masha-allah.png')
+    assert.doesNotMatch(await text('body'),/All praise is due to Allah|As Allah has willed/)
+    assert.doesNotMatch(await text('#invitation'),/This is by the grace of my Lord\./)
     assert.equal(await text('.honor'),'In honor of')
     assert.equal(await text('.hosts h3'),'Mishal & Lubna')
     const copy = await p.locator('body').innerText()
@@ -68,7 +75,11 @@ for (const engine of browsers) {
     assert.deepEqual(await all('.hosts h3 ~ p'),['S/o Jamaludheen & Aysha Beevi','D/o Moideenkutty VEA & Kadeeja'])
     assert.equal(await text('#blessing'),'A new home, a new beginning, and countless blessings.')
     assert.equal(await text('.message'),'With grateful hearts, we warmly invite you and your family to celebrate the housewarming of our new home.')
-    assert.equal(await text('footer p'),'Your presence and prayers will make our celebration truly special.')
+    assert.equal(await p.locator('footer, .share, #whatsapp, img[src="/blessing.svg"]').count(),0)
+    assert.doesNotMatch(copy,/Your presence and prayers|Share on WhatsApp/)
+    assert.equal(await p.locator('meta[property="og:url"]').getAttribute('content'),site)
+    assert.equal(await p.locator('meta[property="og:title"]').getAttribute('content'),'Oasis Delight | Housewarming Ceremony')
+    assert.match(await p.locator('meta[property="og:description"]').getAttribute('content'),/Mishal & Lubna/)
     assert.equal(await text('#event span'),'Wednesday')
     assert.equal(new Date('2026-12-30T11:30:00Z').getUTCDay(),3)
     assert.equal(await p.locator('.details .prayer').getAttribute('alt'),'إِنْ شَاءَ اللَّهُ')
@@ -90,6 +101,14 @@ for (const engine of browsers) {
       const issues = await p.evaluate(()=>{
         const rect = s=>document.querySelector(s).getBoundingClientRect()
         const issues = []
+
+        const script = rect('figcaption img'), photo = rect('figure')
+        if (Math.abs(script.left+script.right-photo.left-photo.right)>2 || Math.abs(script.width/script.height-493/303)>.01 || script.top<photo.top || script.bottom>photo.bottom) issues.push('photo caption layout')
+        if (rect('.back').top < rect('.details .directions').bottom || rect('.back').bottom > rect('#reception').bottom) issues.push('back arrow placement')
+        const praise = rect('.gratitude img')
+        if (Math.abs(praise.left + praise.width/2 - innerWidth/2) > 1 || Math.abs(praise.width/praise.height - 339/86) > .02) issues.push('calligraphy alignment or proportions')
+        if (getComputedStyle(document.querySelector('#invitation')).backgroundColor !== 'rgb(250, 247, 240)') issues.push('invitation background')
+        if (Math.abs(rect('#reception').bottom + scrollY - document.documentElement.scrollHeight) > 1) issues.push('space after reception')
         if (document.documentElement.scrollWidth > innerWidth) issues.push('overflow')
         if (rect('.date-link').right >= rect('.down').left || rect('.down').right >= rect('.base .directions').left) issues.push('base overlap')
         if (rect('.masthead').bottom > rect('.landscape').top + .17*rect('.landscape').height) issues.push('heading over roof')
@@ -111,20 +130,10 @@ for (const engine of browsers) {
     assert.ok(p.url().endsWith('#invitation'))
     await p.locator('.date-link').click()
     assert.ok(p.url().endsWith('#reception'))
-    await p.locator('.back').click()
+    await p.getByRole('link',{name:'Back to top'}).tap()
     assert.ok(p.url().endsWith('#home'))
-    assert.equal(await p.locator('.top .share').count(),0)
-    for (const selector of ['footer .share']) {
-      const [popup] = await Promise.all([context.waitForEvent('page'),p.locator(selector).click()])
-      await popup.waitForLoadState()
-      const url = requests.at(-1)
-      const link = new URL(url)
-      assert.equal(link.origin,'https://wa.me')
-      const message = link.searchParams.get('text')
-      for(const part of ['Mishal & Lubna',site,maps,'Wednesday, 30 December 2026','5:00 PM – 9:00 PM IST']) assert.ok(message.includes(part))
-      await popup.close()
-    }
-    console.log(name,'anchor navigation and footer sharing passed')
+    assert.equal(await p.evaluate(()=>scrollY),0)
+    console.log(name,'anchor navigation passed')
     if (engine === chromium) {
       const {violations} = await new AxeBuilder({page:p}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze()
       for(const v of violations) errors.push([v.id,v.nodes.map(n=>[n.target,n.failureSummary])])
@@ -167,11 +176,11 @@ for (const engine of browsers) {
     a.on('pageerror',error=>errors.push(error.message))
     await a.goto(pathToFileURL(resolve('Oasis-Delight-Preview.html')).href)
     await a.waitForSelector('#countdown',{timeout:5000})
-    const opening = await a.evaluate(()=>['.basmala','.occasion','h1 span','.house-name','.zoom'].map(selector=>{
+    const opening = await a.evaluate(()=>['.basmala','.occasion','h1 span','.zoom'].map(selector=>{
       const animation = document.querySelector(selector).getAnimations()[0]
       return [animation.animationName, animation.effect.getTiming().delay]
     }))
-    assert.deepEqual(opening,[['appear',0],['rise',290],['title',400],['rise',650],['arrival',0]])
+    assert.deepEqual(opening,[['appear',0],['rise',290],['title',400],['arrival',0]])
     await a.evaluate(()=>Promise.all(document.getAnimations().map(anim=>anim.finished)))
     await a.screenshot({path:'tmp/'+name+'-phone.png'})
     await a.locator('.down').click()
