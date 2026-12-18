@@ -4,9 +4,9 @@ A housewarming invitation for Mishal and Lubna. The project uses static HTML, Ty
 
 ## Review privately
 
-After installing dependencies, run `npm run standalone` to generate **Oasis-Delight-Preview.html**. Open it in a browser to see the animated invitation offline. Tapping the date jumps to the reception. The circular arrow leads to the invitation. The bottom arrow returns to the beginning.
+After installing dependencies, run `npm run standalone` to generate **Oasis-Delight-Preview.html**. Open it in a browser to see the animated invitation offline. Tapping the date jumps to the reception. The circular arrow leads to the invitation.
 
-Directions and WhatsApp require an internet connection. The footer share link opens a draft in WhatsApp. On a local preview the draft contains the event details and the Google Maps pin. On the live HTTPS site it also includes the invitation link. WhatsApp needs a publicly reachable HTTPS page to generate its preview.
+Directions require an internet connection. To share manually, paste the live link into WhatsApp. WhatsApp needs a publicly reachable HTTPS page to generate its preview.
 
 ## Build from source
 
@@ -36,20 +36,20 @@ The preview server serves the built website on a loopback address. The standalon
 4. Leave Vercel's automatic system environment variables enabled. The build picks the production hostname for the Open Graph links. To use a specific domain, set `SITE_URL` to the full HTTPS origin of that domain in Production, then redeploy. No API keys are needed. See [Vercel system environment variables](https://vercel.com/docs/environment-variables/system-environment-variables).
 5. Choose **Deploy** only when ready to make the invitation available to anyone with the link. Copy the resulting production URL. Future pushes to the production branch can republish the site.
 6. Open the URL in a private browser window without a Vercel login. Make sure the house loads, open Get Directions and check the reception time. Check the page source for `og:url` and `og:image` on the correct HTTPS domain. The image should open directly at `/facade.jpg`.
-7. Paste the production URL into a WhatsApp draft to check the title and photograph. Check the share text from the website before sending. WhatsApp controls preview rendering and may cache earlier results. Share the production link with guests.
+7. Paste the production URL into a WhatsApp draft to check the title and photograph. WhatsApp controls preview rendering and may cache earlier results. Share the production link with guests.
 
 The HTML robots directive and Vercel's X-Robots-Tag header ask search engines to skip the page. Anyone with the URL can still view or forward the invitation. The public assets include two exterior images, the monogram, the line illustration, calligraphy and local fonts with licenses.
 
 ## Repeat the checks
 
-With Chrome installed, run `npm test`. To include WebKit, install the browser engines first with `npx playwright install chromium webkit`. Tests use local files and intercept outbound links. They check the production metadata with a test domain, wording and family names, screen sizes, motion preferences, accessibility, navigation and the WhatsApp and Maps targets.
+With Chrome installed, run `npm test`. To include WebKit, install the browser engines first with `npx playwright install chromium webkit`. Tests use local files and intercept outbound links. They check the production metadata with a test domain, wording and family names, screen sizes, motion preferences, accessibility, navigation and the Maps links.
 
 The countdown starts the reception at **30 December 2026, 17:00 IST** (11:30 UTC). It switches to an in-progress message until 21:00 IST (15:30 UTC), then thanks guests. The tests run with a simulated clock outside India.
 
 ## Content and assets
 
 - `index.html` holds the copy, date, machine-readable start and end times, links and social metadata.
-- `src/main.ts` handles the countdown, WhatsApp draft, parallax and reveal effects. If the event changes, update the draft text as well as the HTML and tests.
+- `src/main.ts` handles the countdown, parallax and reveal effects. If the event changes, update the HTML and tests.
 - `src/style.css` controls typography, responsive layout and motion.
 - `public/facade.jpg` is the embedded front view from page one of the supplied PDF. The cover fits the architecture proportionally and extends the outer trees to fill wide screens.
 - `public/oasis-delight.jpg` is the original WhatsApp JPEG, unchanged. The layout crops it responsively.
